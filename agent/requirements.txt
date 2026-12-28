@@ -1,0 +1,7 @@
+cryptography==50.0.2
+websockets>=15.0,<17
+psutil>=6.0,<8
+publicsuffix2==2.20191221
+pywin32>=308; sys_platform == 'win32'
+pywebview>=5.3,<7; sys_platform == 'win32'
+tzdata>=2025.1

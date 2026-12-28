@@ -1,0 +1,7 @@
+{
+  "server_url": "https://localhost:8443",
+  "certificate_sha256": "REPLACE_WITH_TRUSTED_64_HEX_CERTIFICATE_FINGERPRINT",
+  "ca_file": "C:\\MultiKid\\certs\\lab-ca.pem",
+  "dns_upstream": "1.1.1.1",
+  "dns_upstream_port": 53
+}

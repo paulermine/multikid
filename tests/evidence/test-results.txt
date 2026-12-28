@@ -1,0 +1,143 @@
+﻿============================= test session starts =============================
+platform win32 -- Python 3.13.6, pytest-9.2.0, pluggy-1.7.0 -- C:\multikid\.venv\Scripts\python.exe
+rootdir: C:\multikid
+configfile: pyproject.toml
+testpaths: tests
+plugins: anyio-4.16.0
+collecting ... collected 112 items
+
+tests/test_agent.py::CounterTests::test_actual_time_not_idle_or_locked PASSED [  0%]
+tests/test_agent.py::CounterTests::test_multi_device_other_usage_does_not_recount_locally PASSED [  1%]
+tests/test_agent.py::CounterTests::test_offline_clock_rollback_is_detected_when_sync_returns PASSED [  2%]
+tests/test_agent.py::CounterTests::test_offline_expiry_and_online_day_reset PASSED [  3%]
+tests/test_agent.py::CounterTests::test_quota_has_full_sixty_second_grace PASSED [  4%]
+tests/test_agent.py::CounterTests::test_remote_lock_and_bonus_are_persistent PASSED [  5%]
+tests/test_agent.py::CounterTests::test_schedule_blocks_immediately_without_grace PASSED [  6%]
+tests/test_agent.py::CounterTests::test_wall_clock_rollback_cannot_replenish PASSED [  7%]
+tests/test_agent.py::CounterTests::test_warnings_cross_ten_five_one_once PASSED [  8%]
+tests/test_agent.py::PolicyTests::test_child_binding_and_rollback PASSED [  8%]
+tests/test_agent.py::PolicyTests::test_signature_accepts_canonical_policy PASSED [  9%]
+tests/test_agent.py::PolicyTests::test_signature_rejects_tampering PASSED [ 10%]
+tests/test_agent.py::PolicyTests::test_signed_bad_matrix_still_rejected PASSED [ 11%]
+tests/test_agent.py::PersistenceTests::test_commands_deduplicate_after_restart PASSED [ 12%]
+tests/test_agent.py::PersistenceTests::test_delete_discards_unacknowledged_batch_but_retains_enrollment PASSED [ 13%]
+tests/test_agent.py::PersistenceTests::test_ninety_day_retention PASSED  [ 14%]
+tests/test_agent.py::PersistenceTests::test_retry_batch_survives_process_restart_and_deduplicates PASSED [ 15%]
+tests/test_agent.py::PersistenceTests::test_sensitive_values_not_plaintext PASSED [ 16%]
+tests/test_agent.py::NetworkAndAppTests::test_allowlist_requires_name_and_hash PASSED [ 16%]
+tests/test_agent.py::NetworkAndAppTests::test_app_group_budget_exhaustion_blocks_only_its_group PASSED [ 17%]
+tests/test_agent.py::NetworkAndAppTests::test_dns_malformed_compression_is_rejected PASSED [ 18%]
+tests/test_agent.py::NetworkAndAppTests::test_dns_nxdomain_subdomains_and_canary PASSED [ 19%]
+tests/test_agent.py::NetworkAndAppTests::test_dns_safesearch_cname PASSED [ 20%]
+tests/test_agent.py::NetworkAndAppTests::test_domain_suffix_boundary PASSED [ 21%]
+tests/test_agent.py::NetworkAndAppTests::test_hash_reads_contents PASSED [ 22%]
+tests/test_agent.py::NetworkAndAppTests::test_pin_mismatch_fails_closed PASSED [ 23%]
+tests/test_agent.py::NetworkAndAppTests::test_registrable_domain_hides_subdomain PASSED [ 24%]
+tests/test_agent.py::NetworkAndAppTests::test_renamed_app_blocked_by_hash PASSED [ 25%]
+tests/test_agent.py::NetworkAndAppTests::test_renamed_executable_cannot_impersonate_protected_python PASSED [ 25%]
+tests/test_agent.py::NetworkAndAppTests::test_unsafe_or_unpinned_transport_rejected PASSED [ 26%]
+tests/test_agent.py::AgentServerContractTests::test_agent_events_satisfy_exact_server_schema PASSED [ 27%]
+tests/test_agent.py::AgentServerContractTests::test_duplicate_extra_time_command_is_applied_only_once PASSED [ 28%]
+tests/test_agent.py::AgentServerContractTests::test_heartbeat_usage_date_is_validated_by_server PASSED [ 29%]
+tests/test_agent.py::AgentServerContractTests::test_purge_ack_failure_keeps_upload_fence_and_clears_stale_batch PASSED [ 30%]
+tests/test_agent.py::AgentServerContractTests::test_server_signature_is_accepted_by_real_agent PASSED [ 31%]
+tests/test_agent_integration.py::test_agent_server_real_signed_policy_and_event_upload PASSED [ 32%]
+tests/test_agent_integration.py::test_agent_server_offline_identical_batch_retry_is_not_double_counted PASSED [ 33%]
+tests/test_agent_integration.py::test_agent_server_reconnect_purges_queued_history_before_upload PASSED [ 33%]
+tests/test_agent_integration.py::test_agent_server_command_retry_adds_bonus_only_once PASSED [ 34%]
+tests/test_agent_integration.py::test_agent_server_policy_update_rejects_modified_cached_quota PASSED [ 35%]
+tests/test_agent_integration.py::test_unlock_request_creates_and_uploads_f3_event PASSED [ 36%]
+tests/test_agent_integration.py::test_agent_server_revocation_erases_cache_and_stops_monitoring PASSED [ 37%]
+tests/test_agent_integration.py::test_uninstall_refreshes_expired_access_token_before_revocation PASSED [ 38%]
+tests/test_agent_integration.py::test_ws_client_refreshes_expired_token_on_1008_and_delivers_command PASSED [ 39%]
+tests/test_dns_adapter.py::test_restore_replays_dns_addresses_per_family_after_any_dhcp_reset PASSED [ 40%]
+tests/test_dns_adapter.py::test_uninstall_powershell_also_restores_each_dns_family PASSED [ 41%]
+tests/test_dns_adapter.py::test_install_powershell_stops_existing_service_and_restores_per_family PASSED [ 41%]
+tests/test_dns_adapter.py::test_installer_recursively_restricts_existing_state_and_project_files PASSED [ 42%]
+tests/test_dns_config.py::test_load_configured_dns_upstream_address_and_port PASSED [ 43%]
+tests/test_dns_config.py::test_old_enrollment_config_uses_standard_dns_port PASSED [ 44%]
+tests/test_dns_proxy_socket.py::test_localhost_udp_and_tcp_proxy_forward_and_retry_truncated_upstream PASSED [ 45%]
+tests/test_dns_proxy_socket.py::test_configured_and_saved_ipv6_upstream_are_supported PASSED [ 46%]
+tests/test_dns_proxy_socket.py::test_ipv6_localhost_upstream_forwards_udp_and_tcp_queries PASSED [ 47%]
+tests/test_dns_proxy_socket.py::test_dns_proxy_rejects_invalid_upstream_address PASSED [ 48%]
+tests/test_dns_proxy_socket.py::test_scoped_ipv6_upstream_preserves_interface_scope_id PASSED [ 49%]
+tests/test_dns_proxy_socket.py::test_windows_site_local_ipv6_placeholder_skipped_and_ipv4_preferred PASSED [ 50%]
+tests/test_measure_performance.py::test_dns_query_uses_selected_resolver_and_checks_question PASSED [ 50%]
+tests/test_measure_performance.py::test_dns_query_rejects_a_response_for_a_different_question PASSED [ 51%]
+tests/test_measure_performance.py::test_dns_acceptance_does_not_count_servfail_as_an_allowed_education_site PASSED [ 52%]
+tests/test_measure_performance.py::test_latency_client_does_not_retry_mutating_requests_after_socket_errors PASSED [ 53%]
+tests/test_server.py::test_unit_domain_rejects_url_and_malformed[https://school.edu/path] PASSED [ 54%]
+tests/test_server.py::test_unit_domain_rejects_url_and_malformed[school.edu:443] PASSED [ 55%]
+tests/test_server.py::test_unit_domain_rejects_url_and_malformed[user@school.edu] PASSED [ 56%]
+tests/test_server.py::test_unit_domain_rejects_url_and_malformed[bad domain] PASSED [ 57%]
+tests/test_server.py::test_unit_domain_rejects_url_and_malformed[a..com] PASSED [ 58%]
+tests/test_server.py::test_unit_domain_rejects_url_and_malformed[-bad.com] PASSED [ 58%]
+tests/test_server.py::test_unit_domain_normalization PASSED              [ 59%]
+tests/test_server.py::test_unit_registrable_privacy PASSED               [ 60%]
+tests/test_server.py::test_unit_password_hash_scrypt PASSED              [ 61%]
+tests/test_server.py::test_unit_short_password_rejected PASSED           [ 62%]
+tests/test_server.py::test_unit_aes_gcm_roundtrip_and_random_nonce PASSED [ 63%]
+tests/test_server.py::test_unit_aes_gcm_tamper_rejected PASSED           [ 64%]
+tests/test_server.py::test_unit_signature_canonical PASSED               [ 65%]
+tests/test_server.py::test_unit_policy_shape PASSED                      [ 66%]
+tests/test_server.py::test_unit_app_hash_required PASSED                 [ 66%]
+tests/test_server.py::test_unit_event_schema_exact PASSED                [ 67%]
+tests/test_server.py::test_unit_event_timezone_required PASSED           [ 68%]
+tests/test_server.py::test_unit_category_enum PASSED                     [ 69%]
+tests/test_server.py::test_unit_policy_quiet_hours PASSED                [ 70%]
+tests/test_server.py::test_integration_enrollment_single_use_and_signature PASSED [ 71%]
+tests/test_server.py::test_integration_events_idempotency_reports_and_at_rest_encryption PASSED [ 72%]
+tests/test_server.py::test_integration_csrf_ownership_and_child_role PASSED [ 73%]
+tests/test_server.py::test_integration_admin_role_can_manage_own_family PASSED [ 74%]
+tests/test_server.py::test_integration_refresh_rotates_and_revoke_blocks PASSED [ 75%]
+tests/test_server.py::test_integration_remote_command_fallback_and_purge_fence PASSED [ 75%]
+tests/test_server.py::test_integration_websocket_routing_identity_and_role PASSED [ 76%]
+tests/test_server.py::test_integration_lockout_and_logout_session_revocation PASSED [ 77%]
+tests/test_server.py::test_integration_child_view_own_data_only PASSED   [ 78%]
+tests/test_server.py::test_integration_site_update_versions_and_audit PASSED [ 79%]
+tests/test_server.py::test_integration_retention_and_secure_default PASSED [ 80%]
+tests/test_server.py::test_integration_session_reload_preserves_csrf PASSED [ 81%]
+tests/test_server.py::test_integration_no_cross_origin_writes PASSED     [ 82%]
+tests/test_server.py::test_integration_stale_day_heartbeat_does_not_consume_today PASSED [ 83%]
+tests/test_server.py::test_integration_retention_actually_deletes_expired_rows PASSED [ 83%]
+tests/test_server.py::test_integration_legitimate_uninstall_requires_owning_parent PASSED [ 84%]
+tests/test_server.py::test_integration_purge_survives_ninety_day_retention PASSED [ 85%]
+tests/test_server.py::test_integration_revoked_cache_erasure_not_falsely_complete PASSED [ 86%]
+tests/test_server.py::test_integration_concurrent_refresh_only_one_success PASSED [ 87%]
+tests/test_server.py::test_integration_chunked_request_size_is_bounded PASSED [ 88%]
+tests/test_server.py::test_integration_purge_command_and_deletion_roll_back_together PASSED [ 89%]
+tests/test_server.py::test_integration_concurrent_event_upload_cannot_restore_purged_data PASSED [ 90%]
+tests/test_server.py::test_unit_dead_websocket_does_not_abort_family_delivery PASSED [ 91%]
+tests/test_server.py::test_integration_single_vm_clock_rollback_keeps_heartbeat_and_accepts_clock_adjustment PASSED [ 91%]
+tests/test_submission.py::test_classification_has_two_hundred_unique_entries_and_six_categories PASSED [ 92%]
+tests/test_submission.py::test_dns_policy_blocks_all_fifty_safe_fixtures_and_subdomains PASSED [ 93%]
+tests/test_submission.py::test_dns_policy_no_false_positives_on_twenty_education_controls PASSED [ 94%]
+tests/test_transport_tls.py::test_real_tls_valid_ca_and_pin_send_authorized_request PASSED [ 95%]
+tests/test_transport_tls.py::test_real_tls_wrong_pin_rejects_before_token_transmission PASSED [ 96%]
+tests/test_transport_tls.py::test_real_tls_untrusted_ca_fails PASSED     [ 97%]
+tests/test_transport_tls.py::test_certificate_helper_refuses_overwrite PASSED [ 98%]
+tests/test_transport_tls.py::test_certificate_helper_restricts_windows_key_directory PASSED [ 99%]
+tests/test_transport_tls.py::test_uvicorn_tls_context_factory_enforces_tls12_minimum PASSED [100%]
+
+============================== warnings summary ===============================
+.venv\Lib\site-packages\fastapi\telemetry\_api.py:10
+  C:\multikid\.venv\Lib\site-packages\fastapi\telemetry\_api.py:10: DeprecationWarning: The opentelemetry._logs module is deprecated since version 1.46.0 and will be removed in a future release. Use opentelemetry.logs instead.
+    from opentelemetry._logs import Logger, LoggerProvider, SeverityNumber
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+- generated xml file: C:\Users\PhuHuynh\AppData\Local\Temp\multikid-junit.xml -
+================= 112 passed, 1 warning in 108.68s (0:01:48) ==================
+
+file                        passed failed skipped  group
+test_agent                      35      0       0  unit
+test_agent_integration           9      0       0  integration
+test_dns_adapter                 4      0       0  unit
+test_dns_config                  2      0       0  unit
+test_dns_proxy_socket            6      0       0  integration
+test_measure_performance         4      0       0  unit
+test_server                     43      0       0  server (API + DB)
+test_submission                  3      0       0  unit
+test_transport_tls               6      0       0  integration
+
+unit passed=48 (need >=15); integration passed=21 (need >=5); failed=0; skipped=0
+pytest exit code: 0

@@ -1,0 +1,233 @@
+domain,category,default_action,source
+hcmus.edu.vn,educational,allow,manual_public_domain_seed; live review pending
+hcmut.edu.vn,educational,allow,manual_public_domain_seed; live review pending
+uit.edu.vn,educational,allow,manual_public_domain_seed; live review pending
+ussh.vnu.edu.vn,educational,allow,manual_public_domain_seed; live review pending
+vnuhcm.edu.vn,educational,allow,manual_public_domain_seed; live review pending
+moet.gov.vn,educational,allow,manual_public_domain_seed; live review pending
+khanacademy.org,educational,allow,manual_public_domain_seed; live review pending
+wikipedia.org,educational,allow,manual_public_domain_seed; live review pending
+wikibooks.org,educational,allow,manual_public_domain_seed; live review pending
+wikiversity.org,educational,allow,manual_public_domain_seed; live review pending
+openstax.org,educational,allow,manual_public_domain_seed; live review pending
+coursera.org,educational,allow,manual_public_domain_seed; live review pending
+edx.org,educational,allow,manual_public_domain_seed; live review pending
+mit.edu,educational,allow,manual_public_domain_seed; live review pending
+ocw.mit.edu,educational,allow,manual_public_domain_seed; live review pending
+harvard.edu,educational,allow,manual_public_domain_seed; live review pending
+stanford.edu,educational,allow,manual_public_domain_seed; live review pending
+duolingo.com,educational,allow,manual_public_domain_seed; live review pending
+britannica.com,educational,allow,manual_public_domain_seed; live review pending
+phet.colorado.edu,educational,allow,manual_public_domain_seed; live review pending
+mathisfun.com,educational,allow,manual_public_domain_seed; live review pending
+kids.nationalgeographic.com,educational,allow,manual_public_domain_seed; live review pending
+nasa.gov,educational,allow,manual_public_domain_seed; live review pending
+spaceplace.nasa.gov,educational,allow,manual_public_domain_seed; live review pending
+science.nasa.gov,educational,allow,manual_public_domain_seed; live review pending
+smithsonianmag.com,educational,allow,manual_public_domain_seed; live review pending
+si.edu,educational,allow,manual_public_domain_seed; live review pending
+loc.gov,educational,allow,manual_public_domain_seed; live review pending
+gutenberg.org,educational,allow,manual_public_domain_seed; live review pending
+archive.org,educational,allow,manual_public_domain_seed; live review pending
+doabooks.org,educational,allow,manual_public_domain_seed; live review pending
+doaj.org,educational,allow,manual_public_domain_seed; live review pending
+arxiv.org,educational,allow,manual_public_domain_seed; live review pending
+mathworld.wolfram.com,educational,allow,manual_public_domain_seed; live review pending
+desmos.com,educational,allow,manual_public_domain_seed; live review pending
+geogebra.org,educational,allow,manual_public_domain_seed; live review pending
+code.org,educational,allow,manual_public_domain_seed; live review pending
+scratch.mit.edu,educational,allow,manual_public_domain_seed; live review pending
+tinkercad.com,educational,allow,manual_public_domain_seed; live review pending
+microbit.org,educational,allow,manual_public_domain_seed; live review pending
+raspberrypi.org,educational,allow,manual_public_domain_seed; live review pending
+python.org,educational,allow,manual_public_domain_seed; live review pending
+docs.python.org,educational,allow,manual_public_domain_seed; live review pending
+w3schools.com,educational,allow,manual_public_domain_seed; live review pending
+developer.mozilla.org,educational,allow,manual_public_domain_seed; live review pending
+typingclub.com,educational,allow,manual_public_domain_seed; live review pending
+monkeytype.com,educational,allow,manual_public_domain_seed; live review pending
+abcya.com,educational,allow,manual_public_domain_seed; live review pending
+starfall.com,educational,allow,manual_public_domain_seed; live review pending
+funbrain.com,educational,allow,manual_public_domain_seed; live review pending
+sesamestreet.org,educational,allow,manual_public_domain_seed; live review pending
+pbskids.org,educational,allow,manual_public_domain_seed; live review pending
+readingrockets.org,educational,allow,manual_public_domain_seed; live review pending
+scholastic.com,educational,allow,manual_public_domain_seed; live review pending
+nhm.ac.uk,educational,allow,manual_public_domain_seed; live review pending
+amnh.org,educational,allow,manual_public_domain_seed; live review pending
+nationalgeographic.org,educational,allow,manual_public_domain_seed; live review pending
+disney.com,entertainment,allow,manual_public_domain_seed; live review pending
+disneyjunior.com,entertainment,allow,manual_public_domain_seed; live review pending
+nickjr.com,entertainment,allow,manual_public_domain_seed; live review pending
+cartoonnetwork.com,entertainment,allow,manual_public_domain_seed; live review pending
+youtube.com,entertainment,allow,manual_public_domain_seed; live review pending
+youtubekids.com,entertainment,allow,manual_public_domain_seed; live review pending
+lego.com,entertainment,allow,manual_public_domain_seed; live review pending
+pokemon.com,entertainment,allow,manual_public_domain_seed; live review pending
+pixar.com,entertainment,allow,manual_public_domain_seed; live review pending
+dreamworks.com,entertainment,allow,manual_public_domain_seed; live review pending
+aardman.com,entertainment,allow,manual_public_domain_seed; live review pending
+bluey.tv,entertainment,allow,manual_public_domain_seed; live review pending
+cbeebies.com,entertainment,allow,manual_public_domain_seed; live review pending
+happylearning.tv,entertainment,allow,manual_public_domain_seed; live review pending
+highlightskids.com,entertainment,allow,manual_public_domain_seed; live review pending
+storynory.com,entertainment,allow,manual_public_domain_seed; live review pending
+storyberries.com,entertainment,allow,manual_public_domain_seed; live review pending
+vooks.com,entertainment,allow,manual_public_domain_seed; live review pending
+storylineonline.net,entertainment,allow,manual_public_domain_seed; live review pending
+peepandthebigwideworld.com,entertainment,allow,manual_public_domain_seed; live review pending
+facebook.com,social,block,manual_public_domain_seed; live review pending
+instagram.com,social,block,manual_public_domain_seed; live review pending
+tiktok.com,social,block,manual_public_domain_seed; live review pending
+snapchat.com,social,block,manual_public_domain_seed; live review pending
+x.com,social,block,manual_public_domain_seed; live review pending
+twitter.com,social,block,manual_public_domain_seed; live review pending
+reddit.com,social,block,manual_public_domain_seed; live review pending
+discord.com,social,block,manual_public_domain_seed; live review pending
+tumblr.com,social,block,manual_public_domain_seed; live review pending
+pinterest.com,social,block,manual_public_domain_seed; live review pending
+threads.net,social,block,manual_public_domain_seed; live review pending
+twitch.tv,social,block,manual_public_domain_seed; live review pending
+telegram.org,social,block,manual_public_domain_seed; live review pending
+whatsapp.com,social,block,manual_public_domain_seed; live review pending
+messenger.com,social,block,manual_public_domain_seed; live review pending
+wechat.com,social,block,manual_public_domain_seed; live review pending
+zalo.me,social,block,manual_public_domain_seed; live review pending
+linkedin.com,social,block,manual_public_domain_seed; live review pending
+vk.com,social,block,manual_public_domain_seed; live review pending
+quora.com,social,block,manual_public_domain_seed; live review pending
+roblox.com,games,block,manual_public_domain_seed; live review pending
+minecraft.net,games,block,manual_public_domain_seed; live review pending
+epicgames.com,games,block,manual_public_domain_seed; live review pending
+steampowered.com,games,block,manual_public_domain_seed; live review pending
+steamcommunity.com,games,block,manual_public_domain_seed; live review pending
+store.steampowered.com,games,block,manual_public_domain_seed; live review pending
+ea.com,games,block,manual_public_domain_seed; live review pending
+ubisoft.com,games,block,manual_public_domain_seed; live review pending
+riotgames.com,games,block,manual_public_domain_seed; live review pending
+leagueoflegends.com,games,block,manual_public_domain_seed; live review pending
+playvalorant.com,games,block,manual_public_domain_seed; live review pending
+blizzard.com,games,block,manual_public_domain_seed; live review pending
+battle.net,games,block,manual_public_domain_seed; live review pending
+supercell.com,games,block,manual_public_domain_seed; live review pending
+clashofclans.com,games,block,manual_public_domain_seed; live review pending
+nintendo.com,games,block,manual_public_domain_seed; live review pending
+playstation.com,games,block,manual_public_domain_seed; live review pending
+xbox.com,games,block,manual_public_domain_seed; live review pending
+poki.com,games,block,manual_public_domain_seed; live review pending
+crazygames.com,games,block,manual_public_domain_seed; live review pending
+age-restricted-01.example,age_restricted,block,reserved .example simulation; no live content
+age-restricted-02.example,age_restricted,block,reserved .example simulation; no live content
+age-restricted-03.example,age_restricted,block,reserved .example simulation; no live content
+age-restricted-04.example,age_restricted,block,reserved .example simulation; no live content
+age-restricted-05.example,age_restricted,block,reserved .example simulation; no live content
+age-restricted-06.example,age_restricted,block,reserved .example simulation; no live content
+age-restricted-07.example,age_restricted,block,reserved .example simulation; no live content
+age-restricted-08.example,age_restricted,block,reserved .example simulation; no live content
+age-restricted-09.example,age_restricted,block,reserved .example simulation; no live content
+age-restricted-10.example,age_restricted,block,reserved .example simulation; no live content
+age-restricted-11.example,age_restricted,block,reserved .example simulation; no live content
+age-restricted-12.example,age_restricted,block,reserved .example simulation; no live content
+age-restricted-13.example,age_restricted,block,reserved .example simulation; no live content
+age-restricted-14.example,age_restricted,block,reserved .example simulation; no live content
+age-restricted-15.example,age_restricted,block,reserved .example simulation; no live content
+age-restricted-16.example,age_restricted,block,reserved .example simulation; no live content
+age-restricted-17.example,age_restricted,block,reserved .example simulation; no live content
+age-restricted-18.example,age_restricted,block,reserved .example simulation; no live content
+age-restricted-19.example,age_restricted,block,reserved .example simulation; no live content
+age-restricted-20.example,age_restricted,block,reserved .example simulation; no live content
+age-restricted-21.example,age_restricted,block,reserved .example simulation; no live content
+age-restricted-22.example,age_restricted,block,reserved .example simulation; no live content
+age-restricted-23.example,age_restricted,block,reserved .example simulation; no live content
+age-restricted-24.example,age_restricted,block,reserved .example simulation; no live content
+age-restricted-25.example,age_restricted,block,reserved .example simulation; no live content
+age-restricted-26.example,age_restricted,block,reserved .example simulation; no live content
+age-restricted-27.example,age_restricted,block,reserved .example simulation; no live content
+age-restricted-28.example,age_restricted,block,reserved .example simulation; no live content
+age-restricted-29.example,age_restricted,block,reserved .example simulation; no live content
+age-restricted-30.example,age_restricted,block,reserved .example simulation; no live content
+age-restricted-31.example,age_restricted,block,reserved .example simulation; no live content
+age-restricted-32.example,age_restricted,block,reserved .example simulation; no live content
+age-restricted-33.example,age_restricted,block,reserved .example simulation; no live content
+age-restricted-34.example,age_restricted,block,reserved .example simulation; no live content
+age-restricted-35.example,age_restricted,block,reserved .example simulation; no live content
+age-restricted-36.example,age_restricted,block,reserved .example simulation; no live content
+age-restricted-37.example,age_restricted,block,reserved .example simulation; no live content
+age-restricted-38.example,age_restricted,block,reserved .example simulation; no live content
+age-restricted-39.example,age_restricted,block,reserved .example simulation; no live content
+age-restricted-40.example,age_restricted,block,reserved .example simulation; no live content
+age-restricted-41.example,age_restricted,block,reserved .example simulation; no live content
+age-restricted-42.example,age_restricted,block,reserved .example simulation; no live content
+age-restricted-43.example,age_restricted,block,reserved .example simulation; no live content
+age-restricted-44.example,age_restricted,block,reserved .example simulation; no live content
+age-restricted-45.example,age_restricted,block,reserved .example simulation; no live content
+age-restricted-46.example,age_restricted,block,reserved .example simulation; no live content
+age-restricted-47.example,age_restricted,block,reserved .example simulation; no live content
+age-restricted-48.example,age_restricted,block,reserved .example simulation; no live content
+age-restricted-49.example,age_restricted,block,reserved .example simulation; no live content
+age-restricted-50.example,age_restricted,block,reserved .example simulation; no live content
+unclassified-01.example,unclassified,allow,reserved .example simulation; no live content
+unclassified-02.example,unclassified,allow,reserved .example simulation; no live content
+unclassified-03.example,unclassified,allow,reserved .example simulation; no live content
+unclassified-04.example,unclassified,allow,reserved .example simulation; no live content
+unclassified-05.example,unclassified,allow,reserved .example simulation; no live content
+unclassified-06.example,unclassified,allow,reserved .example simulation; no live content
+unclassified-07.example,unclassified,allow,reserved .example simulation; no live content
+unclassified-08.example,unclassified,allow,reserved .example simulation; no live content
+unclassified-09.example,unclassified,allow,reserved .example simulation; no live content
+unclassified-10.example,unclassified,allow,reserved .example simulation; no live content
+unclassified-11.example,unclassified,allow,reserved .example simulation; no live content
+unclassified-12.example,unclassified,allow,reserved .example simulation; no live content
+unclassified-13.example,unclassified,allow,reserved .example simulation; no live content
+unclassified-14.example,unclassified,allow,reserved .example simulation; no live content
+unclassified-15.example,unclassified,allow,reserved .example simulation; no live content
+unclassified-16.example,unclassified,allow,reserved .example simulation; no live content
+unclassified-17.example,unclassified,allow,reserved .example simulation; no live content
+unclassified-18.example,unclassified,allow,reserved .example simulation; no live content
+unclassified-19.example,unclassified,allow,reserved .example simulation; no live content
+unclassified-20.example,unclassified,allow,reserved .example simulation; no live content
+unclassified-21.example,unclassified,allow,reserved .example simulation; no live content
+unclassified-22.example,unclassified,allow,reserved .example simulation; no live content
+unclassified-23.example,unclassified,allow,reserved .example simulation; no live content
+unclassified-24.example,unclassified,allow,reserved .example simulation; no live content
+unclassified-25.example,unclassified,allow,reserved .example simulation; no live content
+unclassified-26.example,unclassified,allow,reserved .example simulation; no live content
+unclassified-27.example,unclassified,allow,reserved .example simulation; no live content
+unclassified-28.example,unclassified,allow,reserved .example simulation; no live content
+unclassified-29.example,unclassified,allow,reserved .example simulation; no live content
+unclassified-30.example,unclassified,allow,reserved .example simulation; no live content
+unclassified-31.example,unclassified,allow,reserved .example simulation; no live content
+unclassified-32.example,unclassified,allow,reserved .example simulation; no live content
+unclassified-33.example,unclassified,allow,reserved .example simulation; no live content
+unclassified-34.example,unclassified,allow,reserved .example simulation; no live content
+unclassified-35.example,unclassified,allow,reserved .example simulation; no live content
+unclassified-36.example,unclassified,allow,reserved .example simulation; no live content
+unclassified-37.example,unclassified,allow,reserved .example simulation; no live content
+unclassified-38.example,unclassified,allow,reserved .example simulation; no live content
+unclassified-39.example,unclassified,allow,reserved .example simulation; no live content
+unclassified-40.example,unclassified,allow,reserved .example simulation; no live content
+educational-01.example,educational,allow,reserved .example simulation; no live content
+educational-02.example,educational,allow,reserved .example simulation; no live content
+educational-03.example,educational,allow,reserved .example simulation; no live content
+educational-04.example,educational,allow,reserved .example simulation; no live content
+educational-05.example,educational,allow,reserved .example simulation; no live content
+educational-06.example,educational,allow,reserved .example simulation; no live content
+educational-07.example,educational,allow,reserved .example simulation; no live content
+educational-08.example,educational,allow,reserved .example simulation; no live content
+educational-09.example,educational,allow,reserved .example simulation; no live content
+educational-10.example,educational,allow,reserved .example simulation; no live content
+educational-11.example,educational,allow,reserved .example simulation; no live content
+educational-12.example,educational,allow,reserved .example simulation; no live content
+educational-13.example,educational,allow,reserved .example simulation; no live content
+educational-14.example,educational,allow,reserved .example simulation; no live content
+educational-15.example,educational,allow,reserved .example simulation; no live content
+entertainment-01.example,entertainment,allow,reserved .example simulation; no live content
+entertainment-02.example,entertainment,allow,reserved .example simulation; no live content
+entertainment-03.example,entertainment,allow,reserved .example simulation; no live content
+entertainment-04.example,entertainment,allow,reserved .example simulation; no live content
+entertainment-05.example,entertainment,allow,reserved .example simulation; no live content
+entertainment-06.example,entertainment,allow,reserved .example simulation; no live content
+entertainment-07.example,entertainment,allow,reserved .example simulation; no live content
+entertainment-08.example,entertainment,allow,reserved .example simulation; no live content
+entertainment-09.example,entertainment,allow,reserved .example simulation; no live content
+entertainment-10.example,entertainment,allow,reserved .example simulation; no live content

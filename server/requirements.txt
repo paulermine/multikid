@@ -1,0 +1,8 @@
+fastapi==0.162.7
+uvicorn[standard]==0.54.0
+SQLAlchemy==2.1.8
+cryptography==50.0.2
+passlib==1.7.4
+websockets==15.0.1
+publicsuffix2==2.20191221
+tzdata>=2025.1

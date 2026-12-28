@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kid Agent UI - Người Bạn Đồng Hành</title>
+  <link rel="stylesheet" href="kid.css">
+</head>
+<body>
+  <div class="kid-wrapper"><div id="system-banner" class="system-banner hidden" role="status" aria-live="polite"></div>
+    <!-- HEADER -->
+    <header class="kid-header">
+      <div>
+        <h1 id="kid-name-display">Người bạn đồng hành</h1>
+        <span class="transparent-badge">👁️ Chế độ đồng hành minh bạch (Không chạy ẩn)</span>
+      </div>
+      <div class="connection-pill">
+        <span id="conn-status-dot" class="status-dot red"></span>
+        <span id="conn-status-text">Disconnected</span>
+      </div>
+    </header>
+
+    <!-- HỘP THOẠI GIẢI THÍCH LÝ DO KHI BỊ CHẶN (DoAn01 F2 - Không chặn im lặng) -->
+    <div id="block-explanation-banner" class="block-banner hidden">
+      <div class="block-banner-content">
+        <strong id="block-banner-title">🛡️ Đã tạm dừng truy cập</strong>
+        <p id="block-banner-reason">Lý do giải thích...</p>
+      </div>
+      <button type="button" id="btn-close-block-banner" class="btn-close-banner">Đã hiểu</button>
+    </div>
+
+    <!-- ĐỒNG HỒ THỜI GIAN CÒN LẠI & NÚT XIN THÊM GIỜ -->
+    <section class="screentime-card">
+      <div class="screentime-top">
+        <div>
+          <span class="st-label">Thời gian sử dụng còn lại hôm nay</span>
+          <div class="st-clock" id="remaining-time-display">Đang đồng bộ…</div>
+        </div>
+        <button id="btn-request-time" class="btn-request-time">🙋 Xin thêm giờ</button>
+      </div>
+      <div class="st-progress-bg">
+        <div class="st-progress-fill" id="kid-time-bar" style="width: 0%;"></div>
+      </div>
+      <div class="st-footer-hint">
+        <span id="kid-quota-label">Đang chờ chính sách đã ký</span>
+        <span>👀 Quy tắc 20-20-20: Nghỉ mắt 20s sau mỗi 20 phút</span>
+      </div>
+    </section>
+
+    <!-- 5 NÚT TRẠNG THÁI CỠ LỚN (Theo Quân.md) -->
+    <section class="card-section">
+      <h2>Em đang làm gì thế?</h2>
+      <div class="status-buttons-grid">
+        <button id="status-eat" class="btn-status eat" data-status="eating">
+          <span class="emoji">🍚</span><span>Ăn</span>
+        </button>
+        <button id="status-sleep" class="btn-status sleep" data-status="sleeping">
+          <span class="emoji">😴</span><span>Ngủ</span>
+        </button>
+        <button id="status-play" class="btn-status play" data-status="playing">
+          <span class="emoji">🎮</span><span>Chơi</span>
+        </button>
+        <button id="status-study" class="btn-status study" data-status="studying">
+          <span class="emoji">📚</span><span>Học</span>
+        </button>
+        <button id="status-out" class="btn-status out" data-status="outside">
+          <span class="emoji">🚴</span><span>Ra ngoài</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- HỘP TIN NHẮN TỪ PHỤ HUYNH & ANH CHỊ EM -->
+    <section class="card-section">
+      <h2>💌 Tin Nhắn Gia Đình</h2>
+      <form id="kid-message-form"><label for="kid-message-text">Lời nhắn cho bố mẹ</label><textarea id="kid-message-text" maxlength="500" required rows="2"></textarea><button class="btn btn-primary">Gửi lời nhắn</button></form>
+      <div id="parent-messages" class="messages-container">
+        <p class="empty-msg">Chưa có tin nhắn mới...</p>
+      </div>
+    </section>
+
+    <!-- MÀN HÌNH MINH BẠCH "HÔM NAY EM ĐÃ DÙNG GÌ" (Render động - DoAn01 F3) -->
+    <section class="card-section">
+      <h2>🔍 Hôm Nay Em Đã Dùng Gì?</h2>
+      <p class="trans-desc">Chỉ ghi tên ứng dụng và tên miền; không ghi nội dung trang, bàn phím hoặc ảnh màn hình. Dữ liệu hiển thị minh bạch giống hệt trên bảng điều khiển của bố mẹ:</p>
+      <ul class="usage-list" id="kid-usage-list"></ul>
+    </section>
+
+    <!-- NHẬT KÝ THAY ĐỔI CHÍNH SÁCH (Trẻ có quyền xem - DoAn01 NT5) -->
+    <section class="card-section">
+      <h2>📜 Nhật Ký Thay Đổi Của Bố Mẹ</h2>
+      <ul class="kid-audit-list" id="kid-audit-list"></ul>
+    </section>
+
+    <!-- NÚT SOS KHẨN CẤP KHỔNG LỒ -->
+    <section class="sos-wrapper">
+      <button id="btn-sos-emergency" class="btn-sos-giant">🚨 SOS KHẨN CẤP 🚨</button>
+    </section>
+  </div>
+
+  <link rel="stylesheet" href="shared.css">
+  <script src="config.js"></script>
+  <script src="ws.js"></script>
+  <script src="kid.js"></script>
+</body>
+</html>

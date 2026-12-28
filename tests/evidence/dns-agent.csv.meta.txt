@@ -1,0 +1,7 @@
+﻿file: dns-agent.csv
+time: 2026-12-26T21:16:40.6657558+07:00
+machine: Microsoft Windows 10 Pro 10.0.19045; 13th Gen Intel(R) Core(TM) i7-13700H; RAM 4 GB
+python: Python 3.13.6
+source_sha256: 0f51ce1864896c0642ab7341ac7131d0a08191eb39f8b4f3bcc78bdf0aaccfa4
+run_as: desktop-sr1p50o\phuhuynh (admin=True)
+conditions: resolver=127.0.0.1; 20 miền giáo dục; 60 mẫu; warm cache; upstream agent=192.168.1.1; exit=0

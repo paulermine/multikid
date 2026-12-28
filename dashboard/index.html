@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Family Dashboard - Đồng Hành Cùng Con</title>
+  <link rel="stylesheet" href="parent.css">
+</head>
+<body>
+  <!-- TOP BAR -->
+  <header class="top-bar">
+    <div class="brand-group">
+      <h1>Family Dashboard</h1>
+      <span class="philosophy-tag">Công cụ đồng hành minh bạch</span>
+    </div>
+
+    <div class="top-actions">
+      <button id="btn-enroll-code" class="btn btn-outline-light" title="Tạo mã ghép đôi 8 ký tự có hạn 10 phút">
+        🔑 Mã ghép đôi
+      </button>
+      
+      <button id="btn-logout" class="btn btn-outline-light">Đăng xuất</button>
+
+      <div class="connection-status">
+        <span id="conn-status-dot" class="status-dot red"></span>
+        <span id="conn-status-text">Disconnected</span>
+      </div>
+    </div>
+  </header>
+
+  <div id="system-banner" class="system-banner hidden" role="status" aria-live="polite"></div>
+
+  <!-- MAIN CONTAINER -->
+  <main class="dashboard-container">
+    <!-- MAIN GRID: KID CARDS -->
+    <section class="panel family-setup">
+      <h2>Gia đình &amp; ghép thiết bị</h2>
+      <form id="child-form" class="add-site-form"><label for="new-child-name">Tên trẻ</label><input id="new-child-name" maxlength="80" required class="form-control"><button class="btn btn-primary">Thêm trẻ</button></form>
+      <p>Mã ghép đôi là bước xác nhận đồng ý của phụ huynh. Chỉ ghép máy trẻ thuộc quyền chăm sóc; agent luôn hiển thị biểu tượng và màn hình minh bạch.</p>
+      <label for="selected-child">Trẻ đang quản lý chính sách và báo cáo</label><select id="selected-child" class="form-control"></select>
+      <output id="enroll-result" aria-live="polite"></output><ul id="device-list"></ul>
+      <details><summary>Tạo tài khoản cho trẻ xem báo cáo trong trình duyệt</summary><form id="child-account-form" class="add-site-form"><label for="child-account-username">Tên đăng nhập</label><input id="child-account-username" class="form-control" required maxlength="80" autocomplete="off"><label for="child-account-password">Mật khẩu (từ 10 ký tự)</label><input id="child-account-password" class="form-control" type="password" required minlength="10" autocomplete="new-password"><button class="btn btn-primary">Tạo tài khoản cho trẻ đang chọn</button></form></details>
+    </section>
+    <section class="kids-section">
+      <div class="section-header">
+        <h2>Thiết Bị & Trạng Thái Của Trẻ</h2>
+        <span class="sub-hint">Đồng bộ thời gian thực qua WebSocket (&lt; 5 giây)</span>
+      </div>
+      <div id="kid-cards-grid" class="kid-grid">
+        <!-- Render động bởi renderKidCards(kids_list) -->
+      </div>
+    </section>
+
+    <!-- BOTTOM SECTION: MESSAGE COMPOSER & MULTI-TAB MANAGEMENT -->
+    <section class="bottom-section">
+      <!-- CỘT TRÁI: MESSAGE COMPOSER -->
+      <div class="panel composer-panel">
+        <h3>💬 Gửi Tin Nhắn & Báo Động Khẩn</h3>
+        <div class="form-group">
+          <label for="msg-targets">Chọn trẻ nhận tin (Giữ Ctrl/Cmd để chọn nhiều):</label>
+          <select multiple id="msg-targets" class="form-control multi-select"></select>
+        </div>
+
+        <div class="form-group">
+          <label for="msg-text">Nội dung tin nhắn:</label>
+          <textarea maxlength="500" id="msg-text" rows="3" class="form-control" placeholder="Nhập lời nhắn gửi tới thiết bị của trẻ..."></textarea>
+        </div>
+
+        <div class="composer-actions"><button type="button" id="btn-select-all" class="btn btn-secondary">Chọn tất cả trẻ</button>
+          <button id="btn-send-msg" class="btn btn-primary">Send Message</button>
+          <button type="button" id="btn-broadcast-sos" class="btn btn-danger">🚨 BROADCAST SOS</button>
+        </div>
+      </div>
+
+      <!-- CỘT PHẢI: QUẢN LÝ CHÍNH SÁCH & BÁO CÁO -->
+      <div class="panel management-panel">
+        <div class="tab-nav">
+          <button class="tab-btn active" data-tab="tab-restricted">🛡️ Restricted Sites</button>
+          <button class="tab-btn" data-tab="tab-apps">💻 Ứng dụng</button>
+          <button class="tab-btn" data-tab="tab-schedule">📅 Lịch 7×48 & Quota</button>
+          <button class="tab-btn" data-tab="tab-requests">🙋 Yêu cầu <span id="req-count-badge" class="pill-badge">0</span></button>
+          <button class="tab-btn" data-tab="tab-reports">📊 Báo cáo & Audit</button>
+        </div>
+
+        <!-- TAB 1: RESTRICTED SITES (Theo Quân.md + Phân loại 6 nhóm DoAn01) -->
+        <div id="tab-restricted" class="tab-content active">
+          <div class="add-site-form">
+            <input type="text" id="new-site-domain" aria-label="Tên miền hạn chế" class="form-control" placeholder="Domain (vd: example.com)">
+            <select aria-label="Nhóm tên miền" id="new-site-category" class="form-control" title="Phân loại 6 nhóm tên miền">
+              <option value="social">Mạng xã hội</option>
+              <option value="games">Trò chơi</option>
+              <option value="entertainment">Giải trí</option>
+              <option value="age_restricted">Không phù hợp lứa tuổi</option>
+              <option value="educational">Giáo dục</option>
+              <option value="unclassified">Chưa phân loại</option>
+            </select>
+            <select aria-label="Trẻ áp dụng quy tắc tên miền" id="new-site-kid" class="form-control">
+              <option value="all">All</option>
+            </select>
+            <button id="btn-add-site" class="btn btn-success">Add Site</button>
+          </div>
+
+          <div class="table-responsive">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Domain</th>
+                  <th>Nhóm phân loại</th>
+                  <th>Kid ID</th>
+                  <th>Action</th>
+                </tr>
+              </thead>
+              <tbody id="restricted-sites-tbody"></tbody>
+            </table>
+          </div>
+          <details id="default-categories-box" style="margin-top: 0.75rem;">
+            <summary>Xem phân loại mặc định 6 nhóm (chính sách 6–11 tuổi)</summary>
+            <p id="default-categories-summary" class="tab-desc">Đang tải danh mục...</p>
+          </details>
+        </div>
+
+        <!-- TAB 2: QUẢN LÝ ỨNG DỤNG CHO PHÉP / CHẶN (DoAn01 F2 - Bắt buộc) -->
+        <div id="tab-apps" class="tab-content">
+          <p class="tab-desc">Áp dụng cho trẻ đang chọn phía trên. Kiểm soát tiến trình ứng dụng đối chiếu kèm mã băm SHA-256 trên máy Windows của trẻ:</p>
+          <div class="quota-config-row app-budgets-row">
+            <div class="form-group">
+              <label for="budget-study">Ngân sách Học tập (phút, trống = không giới hạn):</label>
+              <input type="number" id="budget-study" class="form-control" min="0" max="1440" placeholder="Không giới hạn">
+            </div>
+            <div class="form-group">
+              <label for="budget-games">Ngân sách Trò chơi (phút, trống = không giới hạn):</label>
+              <input type="number" id="budget-games" class="form-control" min="0" max="1440" value="45" placeholder="45">
+            </div>
+            <div class="form-group" style="display:flex;align-items:flex-end;">
+              <button type="button" id="btn-save-budgets" class="btn btn-success">Lưu ngân sách nhóm</button>
+            </div>
+          </div>
+          <div class="add-site-form app-rule-form">
+            <input type="text" id="new-app-name" aria-label="Tên tệp thực thi" class="form-control" placeholder="Tên tiến trình (vd: game.exe)">
+            <select aria-label="Cho phép hoặc chặn ứng dụng" id="new-app-rule" class="form-control">
+              <option value="block">Chặn (Block)</option>
+              <option value="allow">Cho phép (Allow)</option>
+            </select>
+            <select aria-label="Nhóm ngân sách ứng dụng" id="new-app-group" class="form-control">
+              <option value="general">Nhóm: Chung</option>
+              <option value="study">Nhóm: Học tập</option>
+              <option value="games">Nhóm: Trò chơi</option>
+            </select>
+            <input id="new-app-sha" class="form-control" placeholder="SHA-256 tệp thực thi (64 ký tự)" maxlength="64" aria-label="SHA-256 tệp thực thi">
+            <button id="btn-add-app" class="btn btn-primary">Thêm quy tắc</button>
+          </div>
+
+          <div class="table-responsive">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Tên tệp thực thi</th>
+                  <th>Trạng thái</th>
+                  <th>Nhóm</th>
+                  <th>SHA-256</th>
+                  <th>Action</th>
+                </tr>
+              </thead>
+              <tbody id="app-rules-tbody"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- TAB 3: CẤU HÌNH QUOTA & MA TRẬN LỊCH TUẦN 7×48 (DoAn01 F1 - Bắt buộc) -->
+        <div id="tab-schedule" class="tab-content">
+          <div class="quota-config-row">
+            <div class="form-group">
+              <label for="sched-kid-select">Áp dụng cho trẻ:</label>
+              <select id="sched-kid-select" class="form-control"></select>
+            </div>
+            <div class="form-group">
+              <label for="quota-weekday">Hạn mức ngày thường (phút):</label>
+              <input type="number" id="quota-weekday" class="form-control" value="90" min="0" max="720">
+            </div>
+            <div class="form-group">
+              <label for="quota-weekend">Hạn mức cuối tuần (phút):</label>
+              <input type="number" id="quota-weekend" class="form-control" value="120" min="0" max="720">
+            </div>
+          </div>
+
+          <div class="quota-config-row"><div class="form-group"><label for="quiet-start">Giờ yên lặng bắt đầu</label><input type="time" id="quiet-start" class="form-control" value="21:00"></div><div class="form-group"><label for="quiet-end">Giờ yên lặng kết thúc</label><input type="time" id="quiet-end" class="form-control" value="07:00"></div></div><p class="tab-desc">Giờ yên lặng tắt âm lời nhắn thường. Lời nhắn, SOS và cảnh báo chính sách vẫn hiển thị.</p>
+          <div class="matrix-toolbar">
+            <span><strong>Lịch tuần (7 ngày × 48 ô / mỗi ô 30 phút):</strong> <span class="legend-allow">■ Cho phép</span> <span class="legend-block">■ Khóa máy</span></span>
+            <div class="matrix-presets">
+              <button type="button" class="btn btn-sm btn-light" data-schedule-preset="study_evening">Mẫu: 19h-21h tối</button>
+              <button type="button" class="btn btn-sm btn-light" data-schedule-preset="allow_all">Cho phép hết</button>
+              <button type="button" class="btn btn-sm btn-light" data-schedule-preset="block_all">Khóa hết</button>
+            </div>
+          </div>
+
+          <div class="matrix-scroll-wrapper">
+            <table id="schedule-matrix-table" class="matrix-table">
+              <!-- Render động 7x48 bởi initScheduleMatrix() -->
+            </table>
+          </div>
+
+          <div style="margin-top: 0.85rem; text-align: right;">
+            <button id="btn-save-schedule" class="btn btn-success">💾 Lưu Hạn Mức & Lịch Tuần</button>
+          </div>
+        </div>
+
+        <!-- TAB 4: DUYỆT YÊU CẦU XIN THÊM GIỜ CỦA TRẺ (DoAn01 F3/F4) -->
+        <div id="tab-requests" class="tab-content">
+          <p class="tab-desc">Danh sách yêu cầu xin thêm thời gian sử dụng gửi từ thiết bị của trẻ:</p>
+          <div id="kid-requests-list" class="requests-list"></div>
+        </div>
+
+        <!-- TAB 5: BÁO CÁO ĐỘNG, TOP 10 & NHẬT KÝ KIỂM TOÁN (DoAn01 F3/F4/NT5) -->
+        <div id="tab-reports" class="tab-content">
+          <div class="report-summary-grid">
+            <div class="stat-box">
+              <span class="stat-label">Tổng thời lượng hôm nay</span>
+              <strong class="stat-value" id="rep-total-today">0 phút</strong>
+            </div>
+            <div class="stat-box">
+              <span class="stat-label">Thời lượng tuần này</span>
+              <strong class="stat-value" id="rep-total-week">0 phút</strong>
+            </div>
+            <div class="stat-box">
+              <span class="stat-label">Số lần chặn vi phạm</span>
+              <strong class="stat-value" id="rep-blocked-count">0 lần</strong>
+            </div>
+          </div>
+
+          <!-- Biểu đồ thời lượng theo ngày trong tuần (Render động) -->
+          <div class="chart-box">
+            <h4>Biểu đồ thời lượng sử dụng trong tuần (phút)</h4>
+            <div id="weekly-bar-chart" class="bar-chart"></div>
+          </div>
+
+          <!-- Top 10 Ứng dụng & Top 10 Tên miền (DoAn01 F3 - Bắt buộc) -->
+          <div class="top10-grid">
+            <div class="top10-card">
+              <h4>🏆 Top 10 Ứng dụng</h4>
+              <ol id="top10-apps-list" class="top10-list"></ol>
+            </div>
+            <div class="top10-card">
+              <h4>🌐 Top 10 Tên miền</h4>
+              <ol id="top10-domains-list" class="top10-list"></ol>
+            </div>
+          </div>
+
+          <!-- Nhật ký kiểm toán (Audit Log - NT5) -->
+          <div class="audit-box">
+            <h4>📜 Nhật ký kiểm toán thay đổi (Trẻ được quyền xem)</h4>
+            <ul id="audit-log-list" class="audit-list"></ul>
+          </div>
+
+          <div class="privacy-controls">
+            <button id="btn-export-csv" class="btn btn-secondary">📥 Xuất báo cáo CSV</button>
+            <button id="btn-delete-all-data" class="btn btn-danger-outline">🗑️ Xóa toàn bộ dữ liệu của con tôi</button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <link rel="stylesheet" href="shared.css">
+  <script src="config.js"></script>
+  <script src="ws.js"></script>
+  <script src="parent.js"></script>
+</body>
+</html>
