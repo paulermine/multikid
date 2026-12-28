@@ -148,6 +148,7 @@ Get-Service MultiKidAgent
 ```
 
 Replace the two example values before pressing Enter: `$pin` is the 64-character hexadecimal SHA-256 pin printed in Step 5, and `$code` is the 8-character pairing code from the dashboard. Do not swap them. A successful install should show the service status as `Running`. The installer registers the visible companion to start when a Windows user signs in.
+Login account username for this README: parent then use your password you just typed.
 
 `-ConfigureDns` changes the test machine’s DNS to the local filter. Keep this machine for the lab. Follow [the Windows acceptance checklist](docs/WINDOWS_ACCEPTANCE.md) and save real results in `docs/evidence/` using [the evidence filenames](docs/EVIDENCE_CHECKLIST.md).
 
